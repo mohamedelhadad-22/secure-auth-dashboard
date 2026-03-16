@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Scalable Next.js Authentication & Dashboard Architecture
 
-## Getting Started
+![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
+![Redux Toolkit](https://img.shields.io/badge/Redux_Toolkit-764ABC?style=for-the-badge&logo=redux&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Zod](https://img.shields.io/badge/Zod-3E67B1?style=for-the-badge&logo=zod&logoColor=white)
 
-First, run the development server:
 
-```bash
+
+## 📌 Overview
+A robust, production-ready authentication and dashboard system built with Next.js App Router. This project demonstrates advanced frontend architecture, focusing on scalability, clean code principles, and optimal user experience. It features secure routing, centralized state management, strict type safety, and robust form validation.
+
+## ✨ Key Features
+* **Advanced Routing & Protection:** Utilizes Next.js Edge Middleware for secure route protection, handling token verification before rendering.
+* **Feature-Sliced Architecture:** Clean separation of concerns using Route Groups `(auth)`, `(admin)` and modular component design (`ui`, `shared`, `layouts`).
+* **State Management & Data Fetching:** Integrated **RTK Query** for efficient API communication, caching, and state synchronization.
+* **Strict Validation:** Form inputs and API payloads are strictly validated using **Zod** schemas (`login.schema.ts`, `register.schema.ts`).
+* **Type Safety:** 100% TypeScript coverage with centralized interfaces (`authTypes.ts`).
+* **Modern UI:** Responsive and accessible components styled with Tailwind CSS (integrated with `components.json` for UI library modularity).
+
+## 📂 Architecture Highlights
+The project structure is designed for enterprise-level scalability:
+```text
+src/
+├── app/
+│   ├── (admin)/dashboard/   # Protected routes
+│   └── (auth)/              # Public authentication routes
+├── components/
+│   ├── ui/                  # Reusable atomic UI components
+│   ├── shared/              # Cross-feature components
+│   └── layouts/             # Page wrappers and layout structures
+├── lib/
+│   ├── redux/               # Global store & RTK Query APIs
+│   ├── types/               # Global TypeScript interfaces
+│   ├── validations/         # Schema validation files (Zod)
+│   └── utils/               # Helper functions & cookie management
+└── middleware.ts            # Edge middleware for route guarding
+
+🛠️ Getting Started
+Prerequisites
+Node.js 18.x or later
+
+npm, yarn, or pnpm
+
+Installation
+Clone the repository:
+
+Bash
+git clone [Your-Repository-URL]
+Install dependencies:
+
+Bash
+npm install
+Environment Setup:
+Create a .env.local file in the root directory and add the following variables:
+
+Code snippet
+# API Base URL
+NEXT_PUBLIC_API_URL=[https://your-api-endpoint.com/api](https://your-api-endpoint.com/api)
+
+
+Run the development server:
+
+Bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Open http://localhost:3000 to view it in the browser.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+👨‍💻 Author
+Mohammed Elhadad
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Role: Front-End Software Engineer
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+LinkedIn: https://www.linkedin.com/in/mohamedg-elhadad/
 
-## Learn More
+GitHub: https://github.com/mohamedelhadad-22
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+If you find this project interesting, feel free to reach out or leave a star! ⭐
